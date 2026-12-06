@@ -278,6 +278,21 @@ a {
   to { --angle: 360deg; }
 }
 
+/* pluie de billets et d'horloges au survol du bouton */
+.rain-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  overflow: hidden;
+}
+.rain-item {
+  position: absolute;
+  line-height: 1;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
 /* ───────────── Cartes de statistiques ───────────── */
 
 .slot {

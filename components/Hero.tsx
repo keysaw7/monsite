@@ -4,10 +4,12 @@ import { useState } from "react";
 import { Logo } from "./Logo";
 import { StatCard, useStatSlots } from "./StatsField";
 import { ContactModal } from "./ContactModal";
+import { useCursorRain } from "./useCursorRain";
 
 export function Hero() {
   const slots = useStatSlots();
   const [open, setOpen] = useState(false);
+  const rain = useCursorRain();
 
   return (
     <main className="stage">
@@ -27,7 +29,7 @@ export function Hero() {
           <Logo className="logo" />
           <h1 className="brand">Proximadeus</h1>
         </div>
-        <button type="button" className="cta" onClick={() => setOpen(true)}>
+        <button type="button" className="cta" onClick={() => setOpen(true)} {...rain}>
           <span className="cta-inner">
             Automatiser mon activité
             <svg viewBox="0 0 24 24" aria-hidden="true">
