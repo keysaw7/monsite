@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
 
+/** Interrupteur : passer à true pour réactiver la pluie de billets et d'horloges au survol. */
+export const CURSOR_RAIN_ENABLED = false;
+
 const ITEMS = ["💶", "💵", "💶", "⏰", "🕐", "⏱️"];
 const EVERY_MS = 160; // un objet toutes les 160 ms pendant le survol
 const MAX_LIVE = 16;
@@ -18,6 +21,7 @@ export function useCursorRain() {
   const enabled = useRef(false);
 
   useEffect(() => {
+    if (!CURSOR_RAIN_ENABLED) return;
     enabled.current =
       window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
       !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
