@@ -84,7 +84,9 @@ export function StatCard({ slot, index }: { slot: Slot; index: number }) {
         className={`stat is-${phase}`}
         style={{ "--accent": `var(--c-${stat.accent})` } as CSSProperties}
       >
-        <span className="stat-petal" aria-hidden="true" />
+        <span className="stat-emoji" aria-hidden="true">
+          {stat.emoji}
+        </span>
         <span className="stat-text">
           <span className="stat-value">{stat.value}</span>
           <span className="stat-label">{stat.label}</span>
