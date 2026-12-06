@@ -3,8 +3,8 @@
 import { useCallback, useEffect, useRef, type PointerEvent } from "react";
 
 const ITEMS = ["💶", "💵", "💶", "⏰", "🕐", "⏱️"];
-const EVERY_MS = 55; // un objet toutes les 55 ms pendant le survol
-const MAX_LIVE = 70;
+const EVERY_MS = 160; // un objet toutes les 160 ms pendant le survol
+const MAX_LIVE = 16;
 
 /**
  * Fait tomber des billets et des horloges depuis le curseur pendant le survol d'un élément.
@@ -40,27 +40,27 @@ export function useCursorRain() {
     const item = document.createElement("span");
     item.className = "rain-item";
     item.textContent = ITEMS[Math.floor(Math.random() * ITEMS.length)];
-    const size = 18 + Math.random() * 14;
-    item.style.left = `${pos.current.x}px`;
+    const size = 16 + Math.random() * 6;
+    item.style.left = `${pos.current.x + (Math.random() - 0.5) * 12}px`;
     item.style.top = `${pos.current.y}px`;
     item.style.fontSize = `${size}px`;
     host.appendChild(item);
     live.current++;
 
-    // petite impulsion vers le haut puis chute accélérée, comme sous l'effet de la gravité
-    const dx = (Math.random() - 0.5) * 140;
-    const up = 20 + Math.random() * 30;
-    const fall = 220 + Math.random() * 200;
-    const spin = (Math.random() - 0.5) * 540;
-    const duration = 1100 + Math.random() * 600;
+    // l'objet apparaît sous le curseur puis coule vers le bas, sans jamais remonter
+    const sway = (Math.random() - 0.5) * 24;
+    const fall = 150 + Math.random() * 90;
+    const tilt = (Math.random() - 0.5) * 40;
+    const duration = 1700 + Math.random() * 600;
 
     const anim = item.animate(
       [
-        { transform: "translate(-50%, -50%) scale(0.4) rotate(0deg)", opacity: 0 },
-        { transform: `translate(calc(-50% + ${dx * 0.3}px), calc(-50% - ${up}px)) scale(1) rotate(${spin * 0.2}deg)`, opacity: 1, offset: 0.18 },
-        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${fall}px)) scale(0.9) rotate(${spin}deg)`, opacity: 0 },
+        { transform: "translate(-50%, -20%) scale(0.7) rotate(0deg)", opacity: 0 },
+        { transform: "translate(-50%, 0%) scale(1) rotate(0deg)", opacity: 1, offset: 0.12 },
+        { transform: `translate(calc(-50% + ${sway * 0.4}px), calc(0% + ${fall * 0.4}px)) rotate(${tilt * 0.5}deg)`, opacity: 1, offset: 0.55 },
+        { transform: `translate(calc(-50% + ${sway}px), calc(0% + ${fall}px)) rotate(${tilt}deg)`, opacity: 0 },
       ],
-      { duration, easing: "cubic-bezier(0.35, 0, 0.75, 0.6)", fill: "forwards" },
+      { duration, easing: "cubic-bezier(0.4, 0, 0.8, 0.6)", fill: "forwards" },
     );
     anim.onfinish = () => {
       item.remove();
