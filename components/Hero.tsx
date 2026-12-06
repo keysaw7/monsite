@@ -23,12 +23,10 @@ export function Hero() {
       ))}
 
       <section className="center">
-        <Logo className="logo" />
-        <h1 className="brand">Proximadeus</h1>
-        <p className="tagline">
-          On automatise les tâches répétitives de votre activité.
-          <br className="br-desktop" /> Vous gagnez du temps, et du chiffre d&apos;affaires.
-        </p>
+        <div className="head">
+          <Logo className="logo" />
+          <h1 className="brand">Proximadeus</h1>
+        </div>
         <button type="button" className="cta" onClick={() => setOpen(true)}>
           <span className="cta-inner">
             Automatiser mon activité
@@ -37,7 +35,6 @@ export function Hero() {
             </svg>
           </span>
         </button>
-        <p className="scope">Devis · Relances · CRM · Facturation · Emails</p>
       </section>
 
       <footer className="foot">
