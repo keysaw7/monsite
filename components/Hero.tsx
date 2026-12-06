@@ -5,6 +5,7 @@ import { Logo } from "./Logo";
 import { StatCard, useStatSlots } from "./StatsField";
 import { ContactModal } from "./ContactModal";
 import { useCursorRain } from "./useCursorRain";
+import { DotGrid } from "./DotGrid";
 
 export function Hero() {
   const slots = useStatSlots();
@@ -19,6 +20,7 @@ export function Hero() {
         <span className="g g-pink" />
         <span className="g g-yellow" />
       </div>
+      <DotGrid />
 
       {slots.map((slot, i) => (
         <StatCard key={i} slot={slot} index={i} />
