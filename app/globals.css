@@ -18,6 +18,11 @@
   --cta-fg: #fbf8f2;
   --focus: var(--c-purple);
   --glow-opacity: 0.22;
+  /* verre liquide */
+  --glass-1: rgb(255 255 255 / 0.66);
+  --glass-2: rgb(255 255 255 / 0.2);
+  --glass-rim: rgb(255 255 255 / 0.95);
+  --glass-sheen: rgb(255 255 255 / 0.55);
 
   --font-d: var(--font-display), ui-sans-serif, system-ui, sans-serif;
   --font-b: var(--font-body), ui-sans-serif, system-ui, sans-serif;
@@ -37,6 +42,10 @@
     --cta-bg: #f6f2e8;
     --cta-fg: var(--ink);
     --glow-opacity: 0.13;
+    --glass-1: rgb(255 255 255 / 0.11);
+    --glass-2: rgb(255 255 255 / 0.03);
+    --glass-rim: rgb(255 255 255 / 0.4);
+    --glass-sheen: rgb(255 255 255 / 0.12);
   }
 }
 
@@ -317,11 +326,51 @@ a {
   gap: clamp(12px, 1.8vh, 16px);
   padding: clamp(14px, 2.1vh, 20px) clamp(18px, 2.6vh, 26px) clamp(14px, 2.1vh, 20px) clamp(16px, 2.1vh, 20px);
   border-radius: 22px;
-  border: 2px solid var(--accent);
-  background: var(--surface);
-  box-shadow: var(--shadow);
   max-width: 300px;
   opacity: 0;
+
+  /* verre liquide : fond translucide flouté, reflet en haut, liseré lumineux teinté de l'accent */
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(130% 150% at 0% 0%, var(--glass-1), var(--glass-2) 65%),
+    color-mix(in srgb, var(--accent) 9%, transparent);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  box-shadow:
+    inset 0 1px 1px var(--glass-rim),
+    inset 0 -10px 18px -10px color-mix(in srgb, var(--accent) 45%, transparent),
+    0 12px 32px -12px color-mix(in srgb, var(--accent) 55%, transparent),
+    var(--shadow);
+}
+/* liseré : blanc en haut à gauche, couleur d'accent en bas à droite */
+.stat::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: linear-gradient(
+    135deg,
+    var(--glass-rim),
+    color-mix(in srgb, var(--accent) 70%, transparent) 38%,
+    transparent 58%,
+    color-mix(in srgb, var(--accent) 85%, transparent)
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+/* reflet spéculaire sur la moitié haute */
+.stat::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px 1.5px 45%;
+  border-radius: 20px 20px 50% 50% / 20px 20px 30% 30%;
+  background: linear-gradient(180deg, var(--glass-sheen), transparent);
+  z-index: -1;
+  pointer-events: none;
 }
 .stat.is-in {
   animation:
