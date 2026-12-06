@@ -300,6 +300,9 @@ a {
   align-items: center;
   min-width: 0;
 }
+/* les cartes de gauche arrivent par la gauche, celles de droite par la droite */
+.slot-1, .slot-2, .slot-3 { --dir: -1; }
+.slot-4, .slot-5, .slot-6 { --dir: 1; }
 .slot-1 { grid-area: s1; justify-content: flex-end; align-items: flex-end; }
 .slot-2 { grid-area: s2; justify-content: flex-start; }
 .slot-3 { grid-area: s3; justify-content: center; align-items: flex-start; }
@@ -320,18 +323,16 @@ a {
   max-width: 300px;
   opacity: 0;
 }
-.slot .stat { animation: float 8s ease-in-out infinite; }
-
 .stat.is-in {
   animation:
-    stat-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both,
-    float 8s 0.7s ease-in-out infinite;
+    stat-in 0.75s cubic-bezier(0.34, 1.45, 0.64, 1) both,
+    float 5.5s 0.75s ease-in-out infinite;
 }
 .stat.is-out {
-  animation: stat-out 0.6s cubic-bezier(0.5, 0, 0.75, 0) both;
+  animation: stat-out 0.5s cubic-bezier(0.55, 0, 0.8, 0.2) both;
 }
-.slot-2 .stat.is-in, .slot-5 .stat.is-in { animation-duration: 0.7s, 9.5s; }
-.slot-3 .stat.is-in, .slot-4 .stat.is-in { animation-duration: 0.7s, 7s; }
+.slot-2 .stat.is-in, .slot-5 .stat.is-in { animation-duration: 0.75s, 6.5s; animation-direction: normal, reverse; }
+.slot-3 .stat.is-in, .slot-4 .stat.is-in { animation-duration: 0.75s, 4.8s; }
 
 /* emoji seul, à la taille de l'ancienne pastille */
 .stat-emoji {
@@ -343,9 +344,14 @@ a {
   font-size: clamp(34px, 4.8vh, 46px);
   line-height: 1;
 }
+/* l'emoji rebondit à l'arrivée puis se trémousse de temps en temps */
 .stat.is-in .stat-emoji {
-  animation: petal-pop 0.6s 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  animation:
+    emoji-pop 0.7s 0.2s cubic-bezier(0.34, 1.7, 0.64, 1) both,
+    emoji-wiggle 3.4s 1.4s ease-in-out infinite;
 }
+.slot-2 .stat.is-in .stat-emoji, .slot-5 .stat.is-in .stat-emoji { animation-delay: 0.2s, 2.3s; }
+.slot-3 .stat.is-in .stat-emoji, .slot-6 .stat.is-in .stat-emoji { animation-delay: 0.2s, 1.9s; }
 
 .stat-text {
   display: flex;
@@ -360,6 +366,16 @@ a {
   letter-spacing: -0.03em;
   white-space: nowrap;
 }
+.stat-count {
+  display: grid;
+  font-variant-numeric: tabular-nums;
+}
+.stat-count > * {
+  grid-area: 1 / 1;
+}
+.stat-count .ghost {
+  visibility: hidden;
+}
 .stat-label {
   margin-top: 4px;
   font-size: clamp(13px, 1.7vh, 15px);
@@ -368,16 +384,36 @@ a {
 }
 
 @keyframes stat-in {
-  from { opacity: 0; transform: translateY(16px) scale(0.94); filter: blur(6px); }
+  from {
+    opacity: 0;
+    transform: translate(calc(var(--dir, 1) * 40px), 18px) scale(0.8) rotate(calc(var(--dir, 1) * 6deg));
+    filter: blur(8px);
+  }
+  60% { opacity: 1; filter: blur(0); }
   to { opacity: 1; transform: none; filter: blur(0); }
 }
 @keyframes stat-out {
   from { opacity: 1; transform: none; filter: blur(0); }
-  to { opacity: 0; transform: translateY(-12px) scale(0.96); filter: blur(6px); }
+  to {
+    opacity: 0;
+    transform: translate(calc(var(--dir, 1) * 30px), -22px) scale(0.88) rotate(calc(var(--dir, 1) * -4deg));
+    filter: blur(8px);
+  }
 }
 @keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-7px); }
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  30% { transform: translate(calc(var(--dir, 1) * 4px), -11px) rotate(calc(var(--dir, 1) * 1.4deg)); }
+  65% { transform: translate(calc(var(--dir, 1) * -3px), -4px) rotate(calc(var(--dir, 1) * -1deg)); }
+}
+@keyframes emoji-pop {
+  from { transform: scale(0) rotate(-35deg); }
+  to { transform: none; }
+}
+@keyframes emoji-wiggle {
+  0%, 72%, 100% { transform: none; }
+  78% { transform: rotate(-14deg) scale(1.12); }
+  84% { transform: rotate(11deg) scale(1.12); }
+  90% { transform: rotate(-6deg); }
 }
 @keyframes petal-pop {
   from { transform: scale(0) rotate(-45deg); }

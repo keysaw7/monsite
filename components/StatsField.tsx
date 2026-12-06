@@ -47,8 +47,8 @@ export function useStatSlots() {
     const update = (i: number, patch: Partial<Slot>) =>
       setSlots((prev) => prev.map((s, j) => (j === i ? { ...s, ...patch } : s)));
 
-    const OUT = reduce ? 400 : 650;
-    const hold = () => (reduce ? 6500 : 3800 + Math.random() * 2600);
+    const OUT = reduce ? 400 : 500;
+    const hold = () => (reduce ? 6500 : 2700 + Math.random() * 1800);
 
     const cycle = (i: number) => {
       update(i, { phase: "out" });
@@ -59,14 +59,14 @@ export function useStatSlots() {
         current.current[i] = next;
         update(i, { stat: byId.get(next)!, phase: "in", key: ++keySeq });
         later(() => cycle(i), hold());
-      }, OUT + 250);
+      }, OUT + 120);
     };
 
     for (let i = 0; i < SLOT_COUNT; i++) {
       later(() => {
         update(i, { phase: "in" });
-        later(() => cycle(i), hold() + i * 400);
-      }, 700 + i * 260);
+        later(() => cycle(i), hold() + i * 300);
+      }, 500 + i * 180);
     }
 
     return () => timers.forEach(clearTimeout);
@@ -88,10 +88,54 @@ export function StatCard({ slot, index }: { slot: Slot; index: number }) {
           {stat.emoji}
         </span>
         <span className="stat-text">
-          <span className="stat-value">{stat.value}</span>
+          <StatValue value={stat.value} />
           <span className="stat-label">{stat.label}</span>
         </span>
       </div>
     </div>
+  );
+}
+
+/** Fait défiler le nombre de 0 à sa valeur à l'apparition (« +10 000 € », « −80 % », « 3× »…). */
+function StatValue({ value }: { value: string }) {
+  const parts = value.includes("/") ? null : value.match(/^(\D*?)(\d[\d\s\u202f]*\d|\d)(.*)$/);
+  const target = parts ? Number(parts[2].replace(/\D/g, "")) : 0;
+  const [n, setN] = useState(parts && target > 1 ? 0 : target);
+
+  useEffect(() => {
+    if (!parts || target <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setN(target);
+      return;
+    }
+    const start = performance.now() + 150;
+    const duration = 900;
+    let raf = 0;
+    const tick = (now: number) => {
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
+      const eased = 1 - Math.pow(1 - t, 3);
+      setN(Math.round(target * eased));
+      if (t < 1) raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+    // la valeur ne change pas pendant la vie du composant (il est recréé à chaque nouvelle stat)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  if (!parts) return <span className="stat-value">{value}</span>;
+  const formatted = n.toLocaleString("fr-FR").replace(/\u202f/g, " ");
+  return (
+    <span className="stat-value stat-count">
+      {/* la valeur finale, invisible, réserve la largeur : la carte ne bouge pas pendant le défilement */}
+      <span className="ghost" aria-hidden="true">
+        {value}
+      </span>
+      <span>
+        {parts[1]}
+        {formatted}
+        {parts[3]}
+      </span>
+    </span>
   );
 }
