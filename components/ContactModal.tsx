@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { Booking } from "./Booking";
 
 export const TOPICS = [
   "Devis & factures",
@@ -13,11 +14,13 @@ export const TOPICS = [
 ] as const;
 
 type Status = "idle" | "sending" | "sent" | "error";
+type View = "book" | "message";
 
 type Props = { open: boolean; onClose: () => void };
 
 export function ContactModal({ open, onClose }: Props) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const [view, setView] = useState<View>("book");
   const [topics, setTopics] = useState<string[]>([]);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
@@ -35,13 +38,14 @@ export function ContactModal({ open, onClose }: Props) {
   const handleClose = () => {
     document.documentElement.classList.remove("modal-open");
     onClose();
-    // on laisse l'animation de fermeture se jouer avant de remettre le formulaire à zéro
-    if (status === "sent") {
-      setTimeout(() => {
+    // on laisse l'animation de fermeture se jouer avant de revenir à l'état initial
+    setTimeout(() => {
+      setView("book");
+      if (status === "sent") {
         setStatus("idle");
         setTopics([]);
-      }, 300);
-    }
+      }
+    }, 300);
   };
 
   const toggle = (t: string) =>
@@ -83,7 +87,7 @@ export function ContactModal({ open, onClose }: Props) {
   return (
     <dialog
       ref={dialog}
-      className="modal"
+      className={`modal ${view === "book" ? "modal--wide" : ""}`}
       aria-labelledby="modal-title"
       onClose={handleClose}
       onClick={(e) => {
@@ -103,7 +107,21 @@ export function ContactModal({ open, onClose }: Props) {
           </svg>
         </button>
 
-        {status === "sent" ? (
+        {view === "book" ? (
+          <div className="book-view">
+            <header className="modal-head">
+              <h2 id="modal-title">Réservez votre diagnostic</h2>
+              <p>Choisissez un créneau : on regarde ensemble ce qui peut tourner tout seul dans votre activité.</p>
+            </header>
+            {open && <Booking />}
+            <p className="switch">
+              Pas disponible pour un appel ?{" "}
+              <button type="button" className="link" onClick={() => setView("message")}>
+                Écrivez-nous plutôt
+              </button>
+            </p>
+          </div>
+        ) : status === "sent" ? (
           <div className="modal-done">
             <div className="done-badge" aria-hidden="true">
               <svg viewBox="0 0 24 24">
@@ -121,7 +139,13 @@ export function ContactModal({ open, onClose }: Props) {
         ) : (
           <form onSubmit={submit} noValidate={false}>
             <header className="modal-head">
-              <h2 id="modal-title">Automatisons votre activité</h2>
+              <button type="button" className="link back" onClick={() => setView("book")}>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 12H5M11 18l-6-6 6-6" />
+                </svg>
+                Réserver un créneau plutôt
+              </button>
+              <h2 id="modal-title">Écrivez-nous</h2>
               <p>Dites-nous ce qui vous prend du temps, on vous répond rapidement.</p>
             </header>
 

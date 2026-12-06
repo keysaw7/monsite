@@ -1,6 +1,6 @@
 # proximadeus.com
 
-Site vitrine de Proximadeus : une page unique, un bouton « Automatiser mon activité » qui ouvre un formulaire de contact envoyé par [Resend](https://resend.com) à contact@proximadeus.com.
+Site vitrine de Proximadeus : une page unique, un bouton « Automatiser mon activité » qui ouvre une fenêtre de prise de rendez-vous [Cal.com](https://cal.com/mathis-quillet-proximadeus/diagnostic). Un lien « Écrivez-nous plutôt » y affiche un formulaire de contact envoyé par [Resend](https://resend.com) à contact@proximadeus.com.
 
 ## Démarrer
 
@@ -24,6 +24,7 @@ Le visiteur est mis en `reply-to` : répondre au mail reçu lui répond directem
 
 - Statistiques qui tournent : `lib/stats.ts`
 - Textes de la page : `components/Hero.tsx`
-- Formulaire : `components/ContactModal.tsx`, envoi : `app/api/contact/route.ts`
+- Lien Cal.com : `CAL_LINK` dans `components/Booking.tsx`
+- Fenêtre et formulaire : `components/ContactModal.tsx`, envoi : `app/api/contact/route.ts`
 - Styles et animations : `app/globals.css`
 - Logo : `public/logo.svg` (favicon : `app/icon.svg`)
