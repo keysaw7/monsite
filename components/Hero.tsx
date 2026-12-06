@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Logo } from "./Logo";
-import { StatCard, useStatSlots } from "./StatsField";
+import { StatCard, StatValue, useStatSlots } from "./StatsField";
 import { ContactModal } from "./ContactModal";
 import { useCursorRain } from "./useCursorRain";
 import { DotGrid } from "./DotGrid";
@@ -39,6 +39,10 @@ export function Hero() {
             </svg>
           </span>
         </button>
+        <p className="proof">
+          <StatValue value={"100\u00a0%"} className="proof-num" delay={700} duration={1400} /> de clients
+          satisfaits
+        </p>
       </section>
 
       <footer className="foot">

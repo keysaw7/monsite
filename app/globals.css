@@ -112,6 +112,9 @@ a {
   --brand: clamp(34px, min(4.8vw, 7.6vh), 72px);
   --head-pad: clamp(22px, 3.6vh, 34px);
   --head-h: calc(var(--logo) + var(--logo-gap) + var(--brand) * 0.95 + var(--head-pad));
+  /* mention sous le bouton : même écart que celui entre le nom et le bouton */
+  --proof-size: clamp(15px, 2vh, 18px);
+  --proof-h: calc(var(--head-pad) + var(--proof-size) * 1.4);
   padding: var(--pad-y) clamp(20px, 4vw, 64px);
   isolation: isolate;
 }
@@ -174,6 +177,26 @@ a {
   flex-direction: column;
   align-items: center;
   padding-bottom: var(--head-pad);
+}
+
+/* dans la 3e rangée (vide) du bloc central : le bouton reste pile au centre */
+.proof {
+  grid-row: 3;
+  align-self: start;
+  margin: 0;
+  padding-top: var(--head-pad);
+  font-family: var(--font-b);
+  font-style: italic;
+  font-weight: 300;
+  font-size: var(--proof-size);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  animation: rise 0.8s 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.proof .stat-count {
+  display: inline-grid;
+  text-align: right;
 }
 
 .logo {
@@ -900,7 +923,7 @@ a {
   /* les stats du bas se centrent dans l'espace entre le bouton et le bas de l'écran */
   .slot-3,
   .slot-6 {
-    margin-top: calc(-1 * var(--head-h));
+    margin-top: calc(-1 * var(--head-h) + var(--proof-h));
   }
 }
 

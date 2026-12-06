@@ -10,6 +10,7 @@ const display = Bricolage_Grotesque({
 
 const body = Inter({
   subsets: ["latin"],
+  style: ["normal", "italic"],
   variable: "--font-body",
   display: "swap",
 });

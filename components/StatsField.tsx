@@ -97,7 +97,17 @@ export function StatCard({ slot, index }: { slot: Slot; index: number }) {
 }
 
 /** Fait défiler le nombre de 0 à sa valeur à l'apparition (« +10 000 € », « −80 % », « 3× »…). */
-function StatValue({ value }: { value: string }) {
+export function StatValue({
+  value,
+  className = "stat-value",
+  delay = 150,
+  duration = 900,
+}: {
+  value: string;
+  className?: string;
+  delay?: number;
+  duration?: number;
+}) {
   const parts = value.includes("/") ? null : value.match(/^(\D*?)(\d[\d\s\u202f]*\d|\d)(.*)$/);
   const target = parts ? Number(parts[2].replace(/\D/g, "")) : 0;
   const [n, setN] = useState(parts && target > 1 ? 0 : target);
@@ -108,8 +118,7 @@ function StatValue({ value }: { value: string }) {
       setN(target);
       return;
     }
-    const start = performance.now() + 150;
-    const duration = 900;
+    const start = performance.now() + delay;
     let raf = 0;
     const tick = (now: number) => {
       const t = Math.min(1, Math.max(0, (now - start) / duration));
@@ -123,10 +132,10 @@ function StatValue({ value }: { value: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  if (!parts) return <span className="stat-value">{value}</span>;
+  if (!parts) return <span className={className}>{value}</span>;
   const formatted = n.toLocaleString("fr-FR").replace(/\u202f/g, " ");
   return (
-    <span className="stat-value stat-count">
+    <span className={`${className} stat-count`}>
       {/* la valeur finale, invisible, réserve la largeur : la carte ne bouge pas pendant le défilement */}
       <span className="ghost" aria-hidden="true">
         {value}
