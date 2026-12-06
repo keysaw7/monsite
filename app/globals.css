@@ -444,23 +444,31 @@ a {
   color: var(--muted);
 }
 
+/* Pas de « filter » sur la carte elle-même : sous Safari, il désactive le flou du verre
+   (backdrop-filter). Le flou d'entrée/sortie est porté par le texte à l'intérieur. */
 @keyframes stat-in {
   from {
     opacity: 0;
     transform: translate(calc(var(--dir, 1) * 40px), 18px) scale(0.8) rotate(calc(var(--dir, 1) * 6deg));
-    filter: blur(8px);
   }
-  60% { opacity: 1; filter: blur(0); }
-  to { opacity: 1; transform: none; filter: blur(0); }
+  60% { opacity: 1; }
+  to { opacity: 1; transform: none; }
 }
 @keyframes stat-out {
-  from { opacity: 1; transform: none; filter: blur(0); }
+  from { opacity: 1; transform: none; }
   to {
     opacity: 0;
     transform: translate(calc(var(--dir, 1) * 30px), -22px) scale(0.88) rotate(calc(var(--dir, 1) * -4deg));
-    filter: blur(8px);
   }
 }
+@keyframes text-in {
+  from { filter: blur(6px); }
+}
+@keyframes text-out {
+  to { filter: blur(6px); }
+}
+.stat.is-in .stat-text { animation: text-in 0.55s ease-out; }
+.stat.is-out .stat-text { animation: text-out 0.5s ease-in forwards; }
 @keyframes float {
   0%, 100% { transform: translate(0, 0) rotate(0deg); }
   30% { transform: translate(calc(var(--dir, 1) * 4px), -11px) rotate(calc(var(--dir, 1) * 1.4deg)); }
