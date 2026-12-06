@@ -48,7 +48,7 @@ export function useStatSlots() {
       setSlots((prev) => prev.map((s, j) => (j === i ? { ...s, ...patch } : s)));
 
     const OUT = reduce ? 400 : 500;
-    const hold = () => (reduce ? 6500 : 2700 + Math.random() * 1800);
+    const hold = () => (reduce ? 8000 : 5000 + Math.random() * 2000);
 
     const cycle = (i: number) => {
       update(i, { phase: "out" });
@@ -65,7 +65,7 @@ export function useStatSlots() {
     for (let i = 0; i < SLOT_COUNT; i++) {
       later(() => {
         update(i, { phase: "in" });
-        later(() => cycle(i), hold() + i * 300);
+        later(() => cycle(i), hold() + i * 600);
       }, 500 + i * 180);
     }
 
