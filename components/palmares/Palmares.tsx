@@ -108,7 +108,7 @@ export function Palmares() {
         <span aria-hidden="true">·</span>
         <a href="mailto:contact@proximadeus.com">contact@proximadeus.com</a>
         <span aria-hidden="true">·</span>
-        <span>© {new Date().getFullYear()} Proximadeus</span>
+        <span>© 2027 Proximadeus</span>
       </footer>
 
       <ContactModal open={open} onClose={() => setOpen(false)} />

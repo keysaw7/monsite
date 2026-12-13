@@ -47,11 +47,18 @@ export function Hero() {
       </section>
 
       <footer className="foot">
-        <Link href="/palmares">Palmarès</Link>
-        <span aria-hidden="true">·</span>
-        <a href="mailto:contact@proximadeus.com">contact@proximadeus.com</a>
-        <span aria-hidden="true">·</span>
-        <span>© {new Date().getFullYear()} Proximadeus</span>
+        <Link href="/palmares" className="foot-pal">
+          <span aria-hidden="true">🏆</span>
+          Voir le palmarès
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </Link>
+        <div className="foot-line">
+          <a href="mailto:contact@proximadeus.com">contact@proximadeus.com</a>
+          <span aria-hidden="true">·</span>
+          <span>© 2027 Proximadeus</span>
+        </div>
       </footer>
 
       <ContactModal open={open} onClose={() => setOpen(false)} />
