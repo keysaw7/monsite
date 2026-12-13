@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Logo } from "./Logo";
 import { StatCard, StatValue, useStatSlots } from "./StatsField";
@@ -46,6 +47,8 @@ export function Hero() {
       </section>
 
       <footer className="foot">
+        <Link href="/palmares">Palmarès</Link>
+        <span aria-hidden="true">·</span>
         <a href="mailto:contact@proximadeus.com">contact@proximadeus.com</a>
         <span aria-hidden="true">·</span>
         <span>© {new Date().getFullYear()} Proximadeus</span>

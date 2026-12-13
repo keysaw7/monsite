@@ -984,3 +984,11 @@ a {
   .stat.is-in { animation: fade 0.4s both !important; opacity: 1; }
   .stat.is-out { animation: none !important; opacity: 0; }
 }
+
+/* pied de page de l'accueil : trois liens, resserrés sur petit écran */
+@media (max-width: 400px) {
+  .foot {
+    gap: 7px;
+    font-size: 12px;
+  }
+}
