@@ -19,6 +19,10 @@ export function Mock({ kind }: { kind: MockKind }) {
       return <Studio />;
     case "pipeline":
       return <Pipeline />;
+    case "inspection":
+      return <Inspection />;
+    case "document":
+      return <Document />;
   }
 }
 
@@ -224,6 +228,87 @@ function Pipeline() {
           <span className="m-step-label">{s.l}</span>
         </div>
       ))}
+    </div>
+  );
+}
+
+/* VGP Tool · la grille se coche sur le téléphone, puis le rapport signé sort en PDF */
+function Inspection() {
+  const checks = [
+    { l: "Batterie", ok: true },
+    { l: "Radiateur", ok: true },
+    { l: "Flexibles", ok: false },
+    { l: "Chaînes", ok: true },
+    { l: "Réservoirs", ok: true },
+    { l: "Capotage", ok: true },
+  ];
+  return (
+    <div className="m-menu">
+      <div className="m-phone">
+        <div className="m-insp-head">
+          <b>Pelle</b>
+          <span className="m-offline">Hors ligne</span>
+        </div>
+        {checks.map((c, i) => (
+          <div className="m-check" key={c.l} style={v({ "--i": i })}>
+            <span className="m-check-label">{c.l}</span>
+            <span className={`m-chk${c.ok ? " is-ok" : ""}`}>B</span>
+            <span className={`m-chk${c.ok ? "" : " is-ko"}`}>D</span>
+          </div>
+        ))}
+        <div className="m-make">Créer le PDF</div>
+      </div>
+      <div className="m-report">
+        <span className="m-report-head">
+          <b>Rapport</b>
+          <span className="m-report-pdf">PDF</span>
+        </span>
+        <Bar w="88%" small />
+        <Bar w="70%" small />
+        <Bar w="80%" small />
+        <svg className="m-sign" viewBox="0 0 80 30" aria-hidden="true">
+          <path pathLength="1" d="M4 22C10 4 18 2 17 14S9 28 16 24 28 8 31 12 26 25 33 21 42 9 45 14 42 24 50 19 60 12 76 17" />
+        </svg>
+        <span className="m-signed">Signé</span>
+      </div>
+    </div>
+  );
+}
+
+/* Création de DUERP · le logo donne les couleurs, puis le document se compose */
+function Document() {
+  const risks = [
+    { l: "Chute de hauteur", p: "Élevé", tone: "pink", w: "88%" },
+    { l: "Bruit", p: "Moyen", tone: "yellow", w: "58%" },
+    { l: "Manutention", p: "Faible", tone: "green", w: "30%" },
+    { l: "Électricité", p: "Moyen", tone: "yellow", w: "52%" },
+  ];
+  return (
+    <div className="m-duerp">
+      <div className="m-brand">
+        <span className="m-brand-logo">Logo</span>
+        <span className="m-swatches" aria-hidden="true">
+          <i className="tone-purple" />
+          <i className="tone-pink" />
+          <i className="tone-yellow" />
+        </span>
+      </div>
+      <div className="m-doc">
+        <div className="m-doc-head">
+          <span>Document unique</span>
+        </div>
+        {risks.map((r, i) => (
+          <div className={`m-risk tone-${r.tone}`} key={r.l} style={v({ "--i": i, "--w": r.w })}>
+            <span className="m-lines">
+              <span className="m-risk-name">{r.l}</span>
+              <span className="m-gauge">
+                <i />
+              </span>
+            </span>
+            <span className="m-risk-level">{r.p}</span>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

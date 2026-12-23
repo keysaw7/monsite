@@ -1,6 +1,6 @@
 import type { Accent } from "./stats";
 
-export type MockKind = "funnel" | "inbox" | "market" | "menu" | "studio" | "pipeline";
+export type MockKind = "funnel" | "inbox" | "market" | "menu" | "studio" | "pipeline" | "inspection" | "document";
 
 export type Project = {
   id: string;
@@ -80,5 +80,25 @@ export const PROJECTS: Project[] = [
     domain: "Prospection B2B",
     points: ["Entreprises qualifiées selon vos critères", "Décideur et contact vérifiés", "Messages rédigés et suivis"],
     mock: "pipeline",
+  },
+  {
+    id: "vgp",
+    name: "VGP Tool",
+    pitch: "Les rapports de vérification d'engins, remplis sur le terrain et prêts en PDF.",
+    accent: "yellow",
+    emoji: "🚜",
+    domain: "Contrôle d'engins",
+    points: ["Fonctionne sans réseau", "6 grilles de contrôle selon l'engin", "Facture préparée dans la foulée"],
+    mock: "inspection",
+  },
+  {
+    id: "duerp",
+    name: "Création de DUERP",
+    pitch: "Des documents uniques modernes et avancés, aux couleurs de chaque entreprise.",
+    accent: "pink",
+    emoji: "🦺",
+    domain: "Sécurité au travail",
+    points: ["Identité visuelle tirée du logo", "Risques classés par priorité", "Livré en Word et en PDF"],
+    mock: "document",
   },
 ];
